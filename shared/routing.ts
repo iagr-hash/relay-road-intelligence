@@ -1,6 +1,6 @@
-import raw from './roads.json';
-import { Point, distanceMeters, headingBetween } from './domain';
-import { RoadIncident } from './incidents';
+import raw from './roads.json' with { type: 'json' };
+import { Point, distanceMeters, headingBetween } from './domain.js';
+import { RoadIncident } from './incidents.js';
 
 type RawGraph = { nodes: [number, number, number][]; ways: [number, string, string, number, number[]][] };
 export type RoadEdge = { id: string; wayId: number; from: number; to: number; name: string; highway: string; oneway: number; length: number; points: [Point, Point] };

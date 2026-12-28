@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
-import { demoDrivers } from '../shared/demo';
-import { Driver, Place, Trip, TripState, distanceMeters, etaMinutes, getZone, isValidPoint, resolveZone } from '../shared/domain';
-import { createStores, DriverRecord } from './store';
+import { demoDrivers } from '../shared/demo.js';
+import { Driver, Place, Trip, TripState, distanceMeters, etaMinutes, getZone, isValidPoint, resolveZone } from '../shared/domain.js';
+import { createStores, DriverRecord } from './store.js';
 
 const pointSchema = z.object({ lat: z.number().min(-90).max(90), lng: z.number().min(-180).max(180) });
 const placeSchema = pointSchema.extend({ id: z.string().min(1), name: z.string().min(1).max(120), address: z.string().max(200), zoneId: z.string().min(1) });

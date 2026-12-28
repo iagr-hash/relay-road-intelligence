@@ -1,4 +1,4 @@
-import { Point } from './domain';
+import { Point } from './domain.js';
 
 export type IncidentKind = 'closure' | 'damage' | 'works' | 'hazard';
 export type IncidentSource = 'demo' | 'official' | 'community';

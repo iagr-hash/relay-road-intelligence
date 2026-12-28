@@ -1,4 +1,4 @@
-import { Driver, Point, headingBetween } from './domain';
+import { Driver, Point, headingBetween } from './domain.js';
 
 type DemoDefinition = Omit<Driver, 'lat' | 'lng' | 'heading' | 'updatedAt' | 'speedMps' | 'accuracyM'> & { path: Point[] };
 

@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { Server } from 'socket.io';
-import { createApp } from './app';
+import { createApp } from './app.js';
 
 const port = Number(process.env.PORT ?? 3001);
 const { app, service, roads } = createApp(true);

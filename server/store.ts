@@ -1,5 +1,5 @@
 import pg from 'pg';
-import type { Driver, Trip } from '../shared/domain';
+import type { Driver, Trip } from '../shared/domain.js';
 
 export type DriverRecord = Driver & { sessionId: string; token: string; seq: number };
 

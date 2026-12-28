@@ -1,8 +1,8 @@
 import express, { NextFunction, Request, Response } from 'express';
 import { ZodError } from 'zod';
-import { ApiError, RelayService } from './service';
-import { RoadService } from './road-service';
-import { PLACES, ZONES, resolveZone } from '../shared/domain';
+import { ApiError, RelayService } from './service.js';
+import { RoadService } from './road-service.js';
+import { PLACES, ZONES, resolveZone } from '../shared/domain.js';
 
 export function createApp(realtime = false) {
   const app = express();

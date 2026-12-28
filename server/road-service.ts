@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
-import { RoadIncident, demoIncidents } from '../shared/incidents';
-import { nearestStreet, routeBetween } from '../shared/routing';
-import { ApiError } from './service';
+import { RoadIncident, demoIncidents } from '../shared/incidents.js';
+import { nearestStreet, routeBetween } from '../shared/routing.js';
+import { ApiError } from './service.js';
 
 const reportSchema = z.object({ kind: z.enum(['closure', 'damage', 'works', 'hazard']), severity: z.enum(['high', 'medium', 'low']).default('medium'), streetName: z.string().min(2).max(100), description: z.string().max(240).default(''), lat: z.number().min(-90).max(90), lng: z.number().min(-180).max(180), wayId: z.number().optional(), edgeId: z.string().optional(), radiusM: z.number().min(20).max(500).default(120), scope: z.enum(['segment', 'street']).default('street'), zoneId: z.string().default('naaldwijk') });
 const routeSchema = z.object({ from: z.object({ lat: z.number().min(-90).max(90), lng: z.number().min(-180).max(180) }), to: z.object({ lat: z.number().min(-90).max(90), lng: z.number().min(-180).max(180) }) });
